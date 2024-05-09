@@ -1,7 +1,6 @@
 # Welcome to Quiz Manager Wiki
 
-## For developers
+## Getting Started
 
-### [Components](https://github.com/free-bird-operation-project/quiz-manager/wiki/Components)
-
-- [Buttons](https://github.com/free-bird-operation-project/quiz-manager/wiki/Button)
+- Are you a developer? See this [page](https://github.com/free-bird-operation-project/quiz-manager/wiki/Developers)!
+- Are you a user? See this [page](https://github.com/free-bird-operation-project/quiz-manager/wiki/User)
