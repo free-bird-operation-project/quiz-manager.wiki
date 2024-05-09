@@ -122,3 +122,7 @@ document.body.appendChild(button)
 
 - `create()`: This method generates the button's HTML structure based on the provided configuration.
 - `remove()`: This method removes the previously created button element from the DOM, likely using the button's ID from the `attributes` property.
+
+---
+
+[Back to **Components**](https://github.com/free-bird-operation-project/quiz-manager/wiki/Components)
