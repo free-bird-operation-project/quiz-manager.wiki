@@ -1,6 +1,5 @@
-# Welcome to Quiz Manager
+# Welcome to Quiz Manager Wiki
 
 ## For developers
 
-### Components
-- [Buttons]()
+### [Components](Components.md)
