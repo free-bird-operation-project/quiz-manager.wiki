@@ -7,3 +7,5 @@ This is the wiki for developers. If you are a [user](https://github.com/free-bir
 ### [Components](https://github.com/free-bird-operation-project/quiz-manager/wiki/Components)
 
 - [Button](https://github.com/free-bird-operation-project/quiz-manager/wiki/Button)
+- [Checkbox](https://github.com/free-bird-operation-project/quiz-manager/wiki/Checkbox)
+- [Snackbar](https://github.com/free-bird-operation-project/quiz-manager/wiki/Snackbar)
