@@ -10,119 +10,89 @@ Buttons serve as crucial elements for initiating user actions within an interfac
 
 The `Button` component accepts a single argument, a configuration object named `config`. This object provides customization options for the button's appearance and behavior.
 
-| Parameter | Type   | Description                                   |
-|-----------|--------|-----------------------------------------------|
-| `config`  | object | Configuration object for the Button component |
-
 ### Configuration Parameters
 
 Within the `config` object, you can define various properties to tailor the button:
 
-| Parameter    |      Type       | Description                                                                    |      Optional       |
-|--------------|:---------------:|--------------------------------------------------------------------------------|:-------------------:|
-| `type`       |    `string`     | Button type                                                                    |         Yes         |
-| `icon`       |    `string`     | Path or name of the icon to display on the button (if applicable)              | Yes, in some case*  |
-| `text`       |    `string`     | Text content displayed within the button                                       | Yes, in some case** |
-| `events`     | `Array<Object>` | An array of objects representing events to execute when the button is clicked. |         No          |
-| `id`         |    `string`     | Unique identifier for the button                                               |         No          |
-| `class_name` |    `string`     | CSS class(es) to style the button                                              |         Yes         |
+| Parameter    | Type            | Description                                                                 | Optional |
+|--------------|-----------------|-----------------------------------------------------------------------------|----------|
+| `type`       | `string`        | Button style: `'rounded-square'`, `'slab'`, or `'transparent'` (default)    | Yes      |
+| `icon`       | `string`        | Path or name of the icon to display on the button (required for some types) | Yes      |
+| `text`       | `string`        | Text content displayed within the button (required for some types)          | Yes      |
+| `events`     | `Array<Object>` | Array of event objects `{ event_name: string, func: function }`             | No       |
+| `id`         | `string`        | Unique identifier for the button                                            | No       |
+| `class_name` | `string`        | CSS class(es) to style the button                                           | Yes      |
 
-- \* -  `icon` is required for the `rounded-square` type, but not for the `slab` type or the `transparent` type (unless `text` is presented). (See the [[Types]](#types))
-- \** - `text` is required for the `slab` type, but not for the `transparent` type (unless `icon` is presented). (See the [[Types]](#types))
+### Events
 
-#### Events
-
-Events are functions associated with buttons, making them functional. Without events, buttons serve no purpose. The `events` variable is an array of objects structured like this:
+Events are functions associated with buttons, making them functional. The `events` variable is an array of objects structured like this:
 
 ```js
 const events = [
   {
-    event: 'click',
+    event_name: 'click',
     func: () => {
       // Some logic here
     }
   },
   {
-    event: 'hover',
+    event_name: 'hover',
     func: () => {
       // Some logic here
     }
   },
   // And more
-]
+];
 ```
 
-Each object within the array has the following keys:
+### Types
 
-| Keys    | Type       | Description            |
-|---------|------------|------------------------|
-| `event` | `string`   | The name of event      |
-| `func`  | `function` | The logic of the event |
+The type determines the visual design of the button:
 
-#### Types
+- `transparent` (default):
+  - Suitable for components like modals, cards, and tabs.
+  - Requires at least one of text, icon, or both.
 
-The type determines the visual design of the button, aiding in customizing its appearance:
+- `slab`:
+  - Button with both icon and text.
+  - Requires text (mandatory), icon (optional).
 
-- `transparent` (default)
-  - This is the default, initially added and will work without explicit calling
-  - Useful for components that need button such as modals, cards, and tab
-  - Requirements: At least one of the following: `text`, `icon`, or both.
-- `slab`
-  - A button with icon and text.
-  - Requirements: `text` (mandatory), `icon` (optional).
-- `rounded-square`
-  - A button with only an icon.
-  - Requirements: `icon` (mandatory).
+- `rounded-square`:
+  - Button with only an icon.
+  - Requires icon (mandatory).
 
 ## Usage
 
-The `Button` component thrives in scenarios where:
+The Button component thrives in scenarios where:
 
-- Users need to initiate specific actions (e.g., submitting forms, triggering updates, navigating)
-- A clear visual cue is preferred to guide user interaction
+Users need to initiate specific actions (e.g., submitting forms, triggering updates, navigating).
+A clear visual cue is preferred to guide user interaction.
 
-Here's an example of how you can use the `Button` component:
+```js
+import { Button } from '@components/button.js';
 
-```javascript
-// Import the Button class from its location.
-import { Button } from './path/to/button.js'
-
-/* 
-  Create a configuration object (config) for the button, specifying 
-  its type, text (if applicable), icon (if applicable), event handler function(s), 
-  parent element where it should be appended, and any additional attributes.
-*/
 const config = {
+  id: 'sample-button',
   type: 'slab',
   text: 'Submit!',
-  icon: 'check', 
+  icon: 'check',
   events: [
     {
-      event: 'click',
+      event_name: 'click',
       func: () => {
-        console.log('Submitted!')
+        console.log('Submitted!');
       }
     }
-  ],
-}
+  ]
+};
 
-/*
-  Create a new Button instance using the config object.
-  Call the createNode method on the button instance to return node 
-*/
-const button = new Button(config).create()
-
-/*
-  Append it somewhere to make it visible
-*/
-document.body.appendChild(button)
+const button = new Button(config).create();
+document.body.appendChild(button);
 ```
 
 ## Methods
 
-- `create()`: This method generates the button's HTML structure based on the provided configuration.
-- `remove()`: This method removes the previously created button element from the DOM, likely using the button's ID from the `attributes` property.
-
----
+- `create()`: Generates the button's HTML structure based on the provided configuration.
+- `remove()`: Removes the button element from the DOM, along with associated event listeners.
 
 [Back to **Components**](https://github.com/free-bird-operation-project/quiz-manager/wiki/Components)
