@@ -41,6 +41,17 @@ const myCheckbox = new Checkbox(config).create();
 document.body.appendChild(myCheckbox);
 ```
 
+### Managing Target IDs
+
+When managing the target IDs of checked checkboxes, the Checkbox component stores this information in localStorage. It uses the group name with a suffix of -checkboxes to store and retrieve these IDs. Here's an example of how to retrieve the target IDs:
+
+```javascript
+// If the group_name in the config is 'checkboxGroup', retrieve it as 'checkboxGroup-checkboxes' from localStorage.
+const ids = JSON.parse(localStorage.getItem('checkboxGroup-checkboxes')) || [];
+
+console.log(ids) // Use the retrieved ids
+```
+
 ## Methods
 
 - `create()`: Creates the checkbox element based on the provided configuration and attaches event listeners.
